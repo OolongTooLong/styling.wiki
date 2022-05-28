@@ -1,5 +1,5 @@
-### SCSS Folder Structure
-* The structure utilises @use & @forward to organise the styles before compiling with Gulp
+# SCSS Folder Structure
+A interesting part of this project is SCSS logic like `@each`, `@for`, `@if`, which is used to rapidly create utility classes based on CSS variables. The structure utilises @use & @forward to organise the styles before compiling with Gulp.
 ```text
 /SCSS
   /_abstracts || Define base values used in the rest of the stylesheet
@@ -44,8 +44,7 @@
 gulp-file.js || Processes all styles by targeting global.scss
 ```
 
-
-### SCSS , CSS Variables
+## SCSS , CSS Variables
 Using SCCS logic we can create base values to build the rest of our styling from. these base values are set out in `abstracts`
 SCSS variables are used for media queries as CSS varible cannot be used in a media query and they don't need to be changed often
 ```scss
@@ -67,10 +66,8 @@ Colours set in SCSS Variables and produce CSS variables
 [HSL](HSL colours (Hue Saturation Lightness) are easy to tweak)
 
 One of the biggest advantages of using HSL is its readability. You don’t have to spend many hours to learn how to read HEX code. Also, it’s much easier than imagining RGB.)
+### Theme Colours
 ```scss
-/*----------------------------------------
-    # Theme Colours
-----------------------------------------*/
 $colors: (
         primary:(
                 "main": hsl(190, 72%, 66%),
@@ -134,11 +131,9 @@ Above complies to below:
   --dark-invert: hsl(5deg, 2%, 100%) ;
 }
 ````
+### Base Colours
 
 ````scss
-/*----------------------------------------
-    # Base Colours
-----------------------------------------*/
 $baseColors: (
         base:(
                 "green": #30b130,
@@ -254,11 +249,11 @@ This is a Major Third scale that powers all the utilities that it is relevant fo
 }
 
 ````
-### SCSS LOGIC
+### Utility Classes
 CSS variables are used to create utility classes, this allows the values to be updated easily without re-compiling.
 Utility classes dynamically generated using [logic](https://sass-lang.com/documentation/at-rules/control/if)
 
-#### Space Scales
+#### Space Utility
 ```scss
 // Tie SCSS variables to CSS variable in order to apply logic
 @use "../../_abstracts/space-scale";
@@ -308,7 +303,7 @@ $size-scale: (
   grid-gap: var(--s7);
 }
 ````
-##### Colour scale
+##### Colour Utility
 ```scss
 @use "../../_abstracts/colours";
 @each $color, $shades in colours.$colors {
@@ -348,7 +343,7 @@ $size-scale: (
   color: var(--dark-invert);
 }
 ```
-#### FONTS
+#### Fonts
 ```scss
 body {
   font-family: var(--body-font);
@@ -432,7 +427,7 @@ blockquote {
   padding: var(--s3) var(--s-1);
 }
 ```
-#### MEDIA QUERIES
+#### MEDIA QUERIES Mixins
 ```scss
 @use "../../_abstracts/breakpoints" as *;
 
