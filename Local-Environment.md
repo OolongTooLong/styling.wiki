@@ -40,9 +40,8 @@ cd ~/Sites
 # Create a new database
 mysql -u root -e "CREATE DATABASE new_db_name"
 
-
-````
 ``new-site-name`` will automatically be served at ``http://<new-site-name>.test``
+````
 
 Or if preferred, you can install ``phpmyadmin`` and mange the database using the GUI, [here's](https://thepoweruser.wordpress.com/2018/11/22/how-to-set-up-and-use-phpmyadmin-with-laravel-valet/) a guide
 
