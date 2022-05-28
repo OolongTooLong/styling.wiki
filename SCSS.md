@@ -249,11 +249,11 @@ This is a Major Third scale that powers all the utilities that it is relevant fo
 }
 
 ````
-### Utility Classes
+## Utility Classes
 CSS variables are used to create utility classes, this allows the values to be updated easily without re-compiling.
 Utility classes dynamically generated using [logic](https://sass-lang.com/documentation/at-rules/control/if)
 
-#### Space Utility
+### Space Utility
 ```scss
 // Tie SCSS variables to CSS variable in order to apply logic
 @use "../../_abstracts/space-scale";
@@ -303,7 +303,7 @@ $size-scale: (
   grid-gap: var(--s7);
 }
 ````
-##### Colour Utility
+### Colour Utility
 ```scss
 @use "../../_abstracts/colours";
 @each $color, $shades in colours.$colors {
@@ -343,7 +343,7 @@ $size-scale: (
   color: var(--dark-invert);
 }
 ```
-#### Fonts
+### Fonts
 ```scss
 body {
   font-family: var(--body-font);
@@ -427,7 +427,7 @@ blockquote {
   padding: var(--s3) var(--s-1);
 }
 ```
-#### MEDIA QUERIES Mixins
+### MEDIA QUERIES Mixins
 ```scss
 @use "../../_abstracts/breakpoints" as *;
 
