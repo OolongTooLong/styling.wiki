@@ -1,5 +1,4 @@
 I've leveraged some layouts from [**every layout**](https://every-layout.dev/) & combined with my own grid based styling. The idea is to create powerful CSS that is scalable and fast to write.
-A interesting part of this project is SCSS logic like `@each`, `@for`, `@if`, which is used to rapidly create utility classes based on CSS variables.
 
 ## HTML
 **Pages are built upon the idea of rows, the styling establishes an outer grid: ``.grid-row``, and a inner ``.grid``. The outer ``.grid-row`` has  14 columns, the first and last are gutter columns, and can spread as far as needed, whereas the 12 inner columns have a maximum width. The inner ``.grid`` is placed on the 14 column grid row to create columns of varying widths. 
