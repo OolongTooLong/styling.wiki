@@ -1,5 +1,6 @@
-## Notes on local dev environment (non-essential)
-### Development Environment
+## Development Environment
+### Notes on local dev environment (non-essential)
+
 I'm currently set up a nice local environment which requires minimal configuration for hosting local sites. I'm using [Laravel](https://laravel.com/) & [Valet](https://laravel.com/docs/8.x/valet).
 
 > Valet is a Laravel development environment for Mac minimalists. No Vagrant, no /etc/hosts file. You can even share your sites publicly using local tunnels. Yeah, we like it too.
