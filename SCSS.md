@@ -45,29 +45,16 @@ gulp-file.js || Processes all styles by targeting global.scss
 ```
 
 ## SCSS , CSS Variables
-Using SCCS logic we can create base values to build the rest of our styling from. these base values are set out in `abstracts`
-SCSS variables are used for media queries as CSS varible cannot be used in a media query and they don't need to be changed often
-```scss
-$large: 1300px;
-$medium-large: 1100px;
-$medium: 1000px;
-$largeTablet: 920px;
-$tablet: 767px;
-$phablet: 575px;
-$mobile: 480px;
-$smallmobile: 375px;
-```
-Global CSS variables are used to set/store all the values for `margins`, `max-width`,`grid-gap` & `padding` etc....
-
-These values can be set globally & adjusted for local elements.
+Using SCCS logic we can create base values to build the rest of our styling from. these base values are set out in `abstracts` Global CSS variables are used to set/store all the values for `margins`, `max-width`,`grid-gap` & `padding` etc.... These values can be set globally & adjusted for local elements.
 
 ### Colours
-Colours set in SCSS Variables and produce CSS variables
+Colours set in SCSS Variables and produce CSS variables. 
 
 [HSL](HSL colours (Hue Saturation Lightness) are easy to tweak)
 
 One of the biggest advantages of using HSL is its readability. You don’t have to spend many hours to learn how to read HEX code. Also, it’s much easier than imagining RGB.)
-#### Theme Colours
+#### Colour Scales
+##### Theme Colours
 ```scss
 $colors: (
         primary:(
@@ -132,7 +119,7 @@ Above complies to below:
   --dark-invert: hsl(5deg, 2%, 100%) ;
 }
 ````
-#### Base Colours
+##### Base Colours
 
 ````scss
 $baseColors: (
@@ -192,7 +179,47 @@ Above complies to below:
       --base-link-colour: #1a1a1a ;
 }
 ````
-
+### Colour Utility
+```scss
+@use "../../_abstracts/colours";
+@each $color, $shades in colours.$colors {
+      @each $shade, $value in $shades {
+            @if $shade == main {
+                  .bg-#{$color}-#{$shade} {
+                    background-color: var(--#{$color}-#{$shade});
+                    color: var(--#{$color}-invert);
+                  }
+            }
+      }
+}
+```
+```css
+.bg-primary-main {
+  background-color: var(--primary-main);
+  color: var(--primary-invert);
+}
+.bg-secondary-main {
+  background-color: var(--secondary-main);
+  color: var(--secondary-invert);
+}
+.bg-tertiary-main {
+  background-color: var(--tertiary-main);
+  color: var(--tertiary-invert);
+}
+.bg-quaternary-main {
+  background-color: var(--quaternary-main);
+  color: var(--quaternary-invert);
+}
+.bg-light-main {
+  background-color: var(--light-main);
+  color: var(--light-invert);
+}
+.bg-dark-main {
+  background-color: var(--dark-main);
+  color: var(--dark-invert);
+}
+```
+## Spacing
 ### Space Scale
 Sizes set in CSS Variables
 This is a Major Third scale that powers all the utilities that it is relevant for (margin, padding). All items are calculated off the base size, so change that and cascade across your whole project.
@@ -225,11 +252,6 @@ This is a Major Third scale that powers all the utilities that it is relevant fo
       --base-button-border-weight:2px;
 }
 ````
-
-## Utility Classes
-CSS variables are used to create utility classes, this allows the values to be updated easily without re-compiling.
-Utility classes dynamically generated using [logic](https://sass-lang.com/documentation/at-rules/control/if)
-
 ### Space Utility
 ```scss
 // Tie SCSS variables to CSS variable in order to apply logic
@@ -280,47 +302,6 @@ $size-scale: (
   grid-gap: var(--s7);
 }
 ````
-### Colour Utility
-```scss
-@use "../../_abstracts/colours";
-@each $color, $shades in colours.$colors {
-      @each $shade, $value in $shades {
-            @if $shade == main {
-                  .bg-#{$color}-#{$shade} {
-                    background-color: var(--#{$color}-#{$shade});
-                    color: var(--#{$color}-invert);
-                  }
-            }
-      }
-}
-```
-```css
-.bg-primary-main {
-  background-color: var(--primary-main);
-  color: var(--primary-invert);
-}
-.bg-secondary-main {
-  background-color: var(--secondary-main);
-  color: var(--secondary-invert);
-}
-.bg-tertiary-main {
-  background-color: var(--tertiary-main);
-  color: var(--tertiary-invert);
-}
-.bg-quaternary-main {
-  background-color: var(--quaternary-main);
-  color: var(--quaternary-invert);
-}
-.bg-light-main {
-  background-color: var(--light-main);
-  color: var(--light-invert);
-}
-.bg-dark-main {
-  background-color: var(--dark-main);
-  color: var(--dark-invert);
-}
-```
-
 ## Fonts
 ### Font Scale
 This is a Major Third scale that powers all the utilities that it is relevant for FONT SIZES All items are calculated off the base size, so change that and cascade across your whole project.
@@ -431,7 +412,19 @@ blockquote {
 }
 ```
 
-### MEDIA QUERIES Mixins
+## Media Query
+### Media Query Scale
+SCSS variables are used for media queries as CSS varible cannot be used in a media query and they don't need to be changed often
+```scss
+$large: 1300px;
+$medium-large: 1100px;
+$medium: 1000px;
+$largeTablet: 920px;
+$tablet: 767px;
+$phablet: 575px;
+$mobile: 480px;
+$smallmobile: 375px;
+```
 ```scss
 @use "../../_abstracts/breakpoints" as *;
 
@@ -559,7 +552,7 @@ blockquote {
 }
 ```
 ---
-### Example
+## Example
 This set up below makes a full width row with three columns & no gap between the elements
 ```html
 <article class="grid-row">
