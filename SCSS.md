@@ -176,7 +176,7 @@ Above complies to below:
       --base-link-colour: #1a1a1a ;
 }
 ````
-### Colour Utility
+#### Colour Utility
 ```scss
 @use "../../_abstracts/colours";
 @each $color, $shades in colours.$colors {
