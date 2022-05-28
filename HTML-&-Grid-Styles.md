@@ -42,7 +42,7 @@ Successive rows can be used to create whole pages
 </article>
 ```
 
-## Grid Row
+## ``Grid Row``
 The CSS grid applied to `.grid-row` is a 14 column grid, 12 have a fixed width, 
 ```scss
   .grid-row {
@@ -57,7 +57,7 @@ The CSS grid applied to `.grid-row` is a 14 column grid, 12 have a fixed width,
     position: relative;
   }
 ```
-### Widths
+
 `.grid-row` is a wrapper for as many `.grid` elements as you want. Each `.grid` element can be set to a different widths: `standard`, `alignwide`, `alignfull` , `narrow` & `narrowest`.
 
 In this image you can see the different widths: the top row is `.align-full`, the second row is `.align-wide` and the bottom row is aligned to the `.standard` width
@@ -138,7 +138,7 @@ By default, they are set to the `standard` width, which doesn't need to be decla
 </article>
 ```
 ---
-### ``grid``
+### ``Grid``
 The `.grid` inside of the `.grid-row` automatically sets the column number for it's contents to match the number of child elements with a minimum width of 250px
 ````scss
 grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
