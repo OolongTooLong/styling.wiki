@@ -42,7 +42,7 @@ Successive rows can be used to create whole pages
 </article>
 ```
 
-### Columns
+### Grid Row
 The CSS grid applied to `.grid-row` is a 14 column grid, 12 have a fixed width, 
 ```scss
   .grid-row {
