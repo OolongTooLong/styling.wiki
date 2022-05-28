@@ -215,8 +215,8 @@ Above complies to below:
   color: var(--dark-invert);
 }
 ```
-## Spacing
-### Space Scale
+### Spacing
+#### Space Scale
 Sizes set in CSS Variables
 This is a Major Third scale that powers all the utilities that it is relevant for (margin, padding). All items are calculated off the base size, so change that and cascade across your whole project.
 ```css
@@ -248,7 +248,7 @@ This is a Major Third scale that powers all the utilities that it is relevant fo
       --base-button-border-weight:2px;
 }
 ````
-### Space Utility
+#### Space Utility
 ```scss
 // Tie SCSS variables to CSS variable in order to apply logic
 @use "../../_abstracts/space-scale";
@@ -298,8 +298,8 @@ $size-scale: (
   grid-gap: var(--s7);
 }
 ````
-## Fonts
-### Font Scale
+### Fonts
+#### Font Scale
 This is a Major Third scale that powers all the utilities that it is relevant for FONT SIZES All items are calculated off the base size, so change that and cascade across your whole project.
 ```css
 :root{
@@ -323,7 +323,7 @@ This is a Major Third scale that powers all the utilities that it is relevant fo
       --max-character-length: 15ch;
 }
 ````
-### Fonts Styles
+#### Fonts Styles
 ```scss
 body {
   font-family: var(--body-font);
@@ -408,8 +408,8 @@ blockquote {
 }
 ```
 
-## Media Query
-### Media Query Scale
+### Media Query
+#### Media Query Scale
 SCSS variables are used for media queries as CSS varible cannot be used in a media query and they don't need to be changed often
 ```scss
 $large: 1300px;
@@ -548,7 +548,7 @@ $smallmobile: 375px;
 }
 ```
 ---
-## Example
+### Example
 This set up below makes a full width row with three columns & no gap between the elements
 ```html
 <article class="grid-row">
