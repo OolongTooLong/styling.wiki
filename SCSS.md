@@ -43,7 +43,6 @@ A interesting part of this project is SCSS logic like `@each`, `@for`, `@if`, wh
   global.scss || Top Level file to be targeted by Gulp
 gulp-file.js || Processes all styles by targeting global.scss
 ```
-
 ## SCSS , CSS Variables
 Using SCCS logic we can create base values to build the rest of our styling from. these base values are set out in `abstracts` Global CSS variables are used to set/store all the values for `margins`, `max-width`,`grid-gap` & `padding` etc.... These values can be set globally & adjusted for local elements.
 
