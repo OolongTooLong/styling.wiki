@@ -54,7 +54,6 @@ Colours set in SCSS Variables and produce CSS variables.
 
 One of the biggest advantages of using HSL is its readability. You don’t have to spend many hours to learn how to read HEX code. Also, it’s much easier than imagining RGB.)
 #### Colour Scales
-##### Theme Colours
 ```scss
 $colors: (
         primary:(
@@ -119,8 +118,6 @@ Above complies to below:
   --dark-invert: hsl(5deg, 2%, 100%) ;
 }
 ````
-##### Base Colours
-
 ````scss
 $baseColors: (
         base:(
