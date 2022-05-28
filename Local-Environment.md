@@ -36,6 +36,7 @@ Once it's all set up next time I need to create a site thats need s a database i
 cd ~/Sites
 
 # Create folder
+mkdir new-site-name
 
 # Create a new database
 mysql -u root -e "CREATE DATABASE new_db_name"
