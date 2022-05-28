@@ -1,6 +1,7 @@
-## HTML Structure
+# HTML Structure
 I've leveraged some layouts from [**every layout**](https://every-layout.dev/) & combined with my own grid based styling. The idea is to create powerful CSS that is scalable and fast to write.
 A interesting part of this project is SCSS logic like `@each`, `@for`, `@if`, which is used to rapidly create utility classes based on CSS variables.
+
 
 **Pages are built upon the idea of grid rows, with the structure shown below.** The styling is based on a 14 column grid, row can be placed anywhere on the grid, the 12 inner columns have a fixed width, the two gutter columns on the edges of the page spread as far as needed.
 ````html
@@ -40,13 +41,9 @@ Successive rows can be used to create whole pages
     </section>
 </article>
 ```
-`.grid-row` is a wrapper for as many `.grid` elements as you want. Each `.grid` element can be set to a different widths: `standard`, `alignwide`, `alignfull` , `narrow` & `narrowest`.
 
-In this image you can see the different widths: the top row is `.align-full`, the second row is `.align-wide` and the bottom row is aligned to the `.standard` width
-
-![image of grid colmns](img/twelve-column.png "shows the three ")
-
-This approach allows flexibility when building up pages with combinations of coloured backgrounds and different margins.
+### Columns
+The CSS grid applied to `.grid-row` is a 14 column grid, 12 have a fixed width, 
 ```scss
   .grid-row {
     align-items: stretch;
@@ -60,29 +57,43 @@ This approach allows flexibility when building up pages with combinations of col
     position: relative;
   }
 ```
-This CSS grid applied to `.grid-row` is a 14 column grid, 12 have a fixed width, and the two outermost spread to as large a possible. This is used control the `.grid` width options:
+## Widths
+`.grid-row` is a wrapper for as many `.grid` elements as you want. Each `.grid` element can be set to a different widths: `standard`, `alignwide`, `alignfull` , `narrow` & `narrowest`.
+
+In this image you can see the different widths: the top row is `.align-full`, the second row is `.align-wide` and the bottom row is aligned to the `.standard` width
+
+![image of grid colmns](img/twelve-column.png "shows the three ")
+
+This approach allows flexibility when building up pages with combinations of coloured backgrounds and different margins.
+The two outermost spread to as large a possible. This is used control the `.grid` width options:
 ```scss
-.narrowest {
-  grid-column-start: 5;
-  grid-column-end: 11;
+.grid-row{
+  .grid{
+    &.narrowest {
+      grid-column-start: 5;
+      grid-column-end: 11;
+     }
+    &.narrow {
+      grid-column-start: 4;
+      grid-column-end: 12;
+    }
+    &.standard { // Declared as the default, no need to declare the class
+      grid-column-start: 3;
+      grid-column-end: 13;
+    }
+    &.align-wide {
+      grid-column-start: 2;
+      grid-column-end: 14;
+    }
+    &.align-full {
+      grid-column-start: 1;
+      grid-column-end: 15;
+    }
+  }
 }
-.narrow {
-  grid-column-start: 4;
-  grid-column-end: 12;
-}
-.standard { // Declared as the default, no need to declare the class
-  grid-column-start: 3;
-  grid-column-end: 13;
-}
-.align-wide {
-  grid-column-start: 2;
-  grid-column-end: 14;
-}
-.align-full {
-  grid-column-start: 1;
-  grid-column-end: 15;
-}
+
 ```
+
 By default, they are set to the `standard` width, which doesn't need to be declared
 ```html
 <article class="grid-row">
@@ -128,7 +139,7 @@ By default, they are set to the `standard` width, which doesn't need to be decla
 ```
 ---
 ### ``grid``
-The `.grid` inside of the `.grid-row` automatically sets the column number to match the number of child elements with a minimum width of 250px
+The `.grid` inside of the `.grid-row` automatically sets the column number for it's contents to match the number of child elements with a minimum width of 250px
 ````scss
 grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 ````
