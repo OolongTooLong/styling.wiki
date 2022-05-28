@@ -52,7 +52,7 @@ Colours set in SCSS Variables and produce CSS variables.
 [HSL](HSL colours (Hue Saturation Lightness) are easy to tweak)
 
 One of the biggest advantages of using HSL is its readability. You don’t have to spend many hours to learn how to read HEX code. Also, it’s much easier than imagining RGB.)
-#### Colour Scales
+#### Colour Scale
 ```scss
 $colors: (
         primary:(
