@@ -1,4 +1,4 @@
-# SCSS Folder Structure
+## SCSS Folder Structure
 A interesting part of this project is SCSS logic like `@each`, `@for`, `@if`, which is used to rapidly create utility classes based on CSS variables. The structure utilises @use & @forward to organise the styles before compiling with Gulp.
 ```text
 /SCSS
