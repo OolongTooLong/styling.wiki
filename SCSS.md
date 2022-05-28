@@ -60,13 +60,14 @@ $smallmobile: 375px;
 Global CSS variables are used to set/store all the values for `margins`, `max-width`,`grid-gap` & `padding` etc....
 
 These values can be set globally & adjusted for local elements.
-### Colours /_abstracts/_colours.scss
+
+### Colours
 Colours set in SCSS Variables and produce CSS variables
 
 [HSL](HSL colours (Hue Saturation Lightness) are easy to tweak)
 
 One of the biggest advantages of using HSL is its readability. You don’t have to spend many hours to learn how to read HEX code. Also, it’s much easier than imagining RGB.)
-### Theme Colours
+#### Theme Colours
 ```scss
 $colors: (
         primary:(
@@ -131,7 +132,7 @@ Above complies to below:
   --dark-invert: hsl(5deg, 2%, 100%) ;
 }
 ````
-### Base Colours
+#### Base Colours
 
 ````scss
 $baseColors: (
