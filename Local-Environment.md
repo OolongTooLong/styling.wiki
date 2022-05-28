@@ -1,5 +1,5 @@
 ## Development Environment
-### Notes on local dev environment (non-essential)
+**_Notes on local dev environment (non-essential)_**
 
 I'm currently set up a nice local environment which requires minimal configuration for hosting local sites. I'm using [Laravel](https://laravel.com/) & [Valet](https://laravel.com/docs/8.x/valet).
 
