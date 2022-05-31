@@ -50,6 +50,9 @@ Or if preferred, you can install ``phpmyadmin`` and mange the database using the
 Valet will automatically start its daemon each time your machine boots. There is no need to run ``valet start`` or ``valet install`` ever again once the initial Valet installation is complete.
 
 #### Gulp Tasks
+Scripts are processed by gulp to pull in dependencies before compiling implementation code.
+Gulp processes files in an intentional order, dependencies from node-modules or from _vendor folder, and config files from _components are processed into temporary files before concatenation
+
 The default ``gulp``  task is all you should need to use ins development, but ``scssProd`` should be used for production assets. Commands should be run in the root of the project. These tasks are also hooked up to NPM, using ``npm run`` instead of ``gulp``.
 
 - ``gulp`` - Runs ``js``/``scss`` & watches for changes
