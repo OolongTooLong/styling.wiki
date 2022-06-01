@@ -113,12 +113,12 @@ By default, they are set to the `standard` width, which doesn't need to be decla
         <div><!-- --></div>
         <div><!-- --></div>
     </section>
-    <section class="grid align-wide">
+    <section class="grid xx-wide">
         <div><!-- --></div>
         <div><!-- --></div>
         <div><!-- --></div>
     </section>
-    <section class="grid align-full">
+    <section class="grid xxx-wide">
         <div><!-- --></div>
         <div><!-- --></div>
         <div><!-- --></div>
@@ -129,7 +129,7 @@ By default, they are set to the `standard` width, which doesn't need to be decla
 ```html
 <article>
     <section class="grid-row bg-primary-main">
-        <div class="grid align-wide">
+        <div class="grid xx-wide">
             <div><!-- --></div>
             <div><!-- --></div>
         </div>
@@ -141,7 +141,7 @@ By default, they are set to the `standard` width, which doesn't need to be decla
         </div>
     </section>
     <section class="grid-row bg-primary-main">
-        <div class="grid align-wide">
+        <div class="grid xx-wide">
             <div><!-- --></div>
             <div><!-- --></div>
         </div>
