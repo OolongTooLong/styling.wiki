@@ -20,8 +20,44 @@ The CSS grid applied to `.grid-row` is a 26 column grid, 24 have a maximum width
 ```
 
 `.grid-row` is a wrapper for as many `.grid` elements as you want. Each `.grid` element can be set to a different widths: `xxx-narrow`, `xx-narrow`, `x-narrow`, `narrow`, `standard`, `wide`, `x-wide` , `xx-wide` & `xxx-wide`.
-
-In this image you can see the different widths: the top row is `.xxx-wide`, the second row is `.xx-wide` and the bottom row is aligned to the `.standard` width
+This approach allows flexibility when building up pages with combinations of coloured backgrounds and different margins.
+````html
+<article class="grid-row">
+    <section class="grid"><!-- automatic column number -->
+        <div><!-- --></div>
+        <div><!-- --></div>
+        <div><!-- --></div>
+    </section>
+</article>
+````
+Any HTML elements can be used with the same class set up
+````html
+<header class="grid-row">
+    <nav class="grid">
+        <address><!-- --></address>
+        <video><!-- --></video>
+        <div><!-- --></div>
+    </nav>
+</header>
+````
+Successive rows can be used to create whole pages
+```html
+<article class="grid-row">
+    <section id="title" class="grid"> <!-- One Column -->
+        <div><!-- --></div>
+    </section>
+    <section id="text" class="grid"> <!-- Two Columns -->
+        <figure><!-- --></figure>
+        <div><!-- --></div>
+    </section>
+    <section id="gallery" class="grid"> <!-- Four Columns -->
+        <figure><!-- --></figure>
+        <figure><!-- --></figure>
+        <figure><!-- --></figure>
+        <figure><!-- --></figure>
+    </section>
+</article>
+```
 
 The two outermost spread to as large a possible. This is used control the `.grid` width options:
 ```scss
@@ -67,44 +103,7 @@ The two outermost spread to as large a possible. This is used control the `.grid
 }
 
 ```
-This approach allows flexibility when building up pages with combinations of coloured backgrounds and different margins.
-````html
-<article class="grid-row">
-    <section class="grid"><!-- automatic column number -->
-        <div><!-- --></div>
-        <div><!-- --></div>
-        <div><!-- --></div>
-    </section>
-</article>
-````
-Any HTML elements can be used with the same class set up
-````html
-<header class="grid-row">
-    <nav class="grid">
-        <address><!-- --></address>
-        <video><!-- --></video>
-        <div><!-- --></div>
-    </nav>
-</header>
-````
-Successive rows can be used to create whole pages
-```html
-<article class="grid-row">
-    <section id="title" class="grid"> <!-- One Column -->
-        <div><!-- --></div>
-    </section>
-    <section id="text" class="grid"> <!-- Two Columns -->
-        <figure><!-- --></figure>
-        <div><!-- --></div>
-    </section>
-    <section id="gallery" class="grid"> <!-- Four Columns -->
-        <figure><!-- --></figure>
-        <figure><!-- --></figure>
-        <figure><!-- --></figure>
-        <figure><!-- --></figure>
-    </section>
-</article>
-```
+
 
 By default, they are set to the `standard` width, which doesn't need to be declared
 ```html
